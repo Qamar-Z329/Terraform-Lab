@@ -1,0 +1,1 @@
+Hello Azure! ye meri pehli file ha jo Terraform sy upload hui ha. Qamar
