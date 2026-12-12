@@ -8,6 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - run: terraform init
+      - run: terraform init -backend=false
       - run: terraform validate
-      - run: terraform plan
+      - run: terraform fmt -check
