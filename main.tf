@@ -1,7 +1,7 @@
 variable "db_password" {
-  type = string
+  type      = string
   sensitive = true
-  default = "Qamar12345!"
+  default   = "Qamar12345!"
 }
 
 
@@ -12,9 +12,9 @@ terraform {
       version = "~> 4.0"
     }
     azapi = {
-      source = "Azure/azapi"
+      source  = "Azure/azapi"
       version = "~> 1.0"
-}
+    }
   }
   backend "azurerm" {
     resource_group_name  = "rg-lab0-qamar"
@@ -36,8 +36,8 @@ data "azurerm_client_config" "current" {
 
 locals {
   common_tags = {
-    owner = "Qamar Zaman"
-    project = "Terraform-Lab"
+    owner       = "Qamar Zaman"
+    project     = "Terraform-Lab"
     Environment = "Learning"
   }
 }
@@ -79,11 +79,11 @@ resource "azurerm_storage_blob" "lab3" {
 }
 
 resource "azurerm_storage_blob" "lab9" {
-  name = "about.txt"
-  storage_account_name = azurerm_storage_account.lab1.name
+  name                   = "about.txt"
+  storage_account_name   = azurerm_storage_account.lab1.name
   storage_container_name = azurerm_storage_container.lab2.name
-  type = "Block"
-  source = "about.txt"
+  type                   = "Block"
+  source                 = "about.txt"
 }
 
 output "storage_name" {
@@ -103,23 +103,23 @@ output "about_file_url" {
 }
 
 resource "azapi_resource" "lab11" {
-  type = "Microsoft.Resources/resourceGroups@2021-04-01"
-  name = "rg-azapi-qamar"
-  location = var.location
+  type      = "Microsoft.Resources/resourceGroups@2021-04-01"
+  name      = "rg-azapi-qamar"
+  location  = var.location
   parent_id = "/subscriptions/${data.azurerm_client_config.current.subscription_id}"
 
   body = jsonencode({
     tags = {
-      owner = "Qamar Zaman"
+      owner   = "Qamar Zaman"
       Created = "By-AZAPI"
-  }
- })
+    }
+  })
 }
 
 resource "azurerm_storage_container" "lab12" {
-  count = 3
-name = "folder-${count.index + 1}"
-storage_account_name = azurerm_storage_account.lab1.name
+  count                = 3
+  name                 = "folder-${count.index + 1}"
+  storage_account_name = azurerm_storage_account.lab1.name
 }
 
 output "storage_url" {
@@ -131,78 +131,78 @@ output "resource_group_name" {
 }
 
 resource "azurerm_resource_group" "imported" {
-  name = "rg-import-qamar"
+  name     = "rg-import-qamar"
   location = "Germany West Central"
 }
 
 resource "azurerm_resource_group" "imported2" {
-  name = "rg-import2-qamar"
+  name     = "rg-import2-qamar"
   location = "Germany West Central"
 }
 
 resource "azurerm_key_vault" "lab17" {
-  name = "kv-qamar-74048"
-  location = "Germany West Central"
-  resource_group_name = "rg-import-qamar"
-  tenant_id = data.azurerm_client_config.current.tenant_id
-  sku_name = "standard"
-  purge_protection_enabled = false
+  name                       = "kv-qamar-74048"
+  location                   = "Germany West Central"
+  resource_group_name        = "rg-import-qamar"
+  tenant_id                  = data.azurerm_client_config.current.tenant_id
+  sku_name                   = "standard"
+  purge_protection_enabled   = false
   soft_delete_retention_days = 7
-  
-access_policy {
+
+  access_policy {
     tenant_id = data.azurerm_client_config.current.tenant_id
     object_id = data.azurerm_client_config.current.object_id
 
     secret_permissions = [
       "Get", "List", "Set", "Delete"
-  ]
-}
+    ]
+  }
 
-tags = local.common_tags
+  tags = local.common_tags
 }
 
 resource "azurerm_key_vault_secret" "lab18" {
-  name = "my-db-password"
-  value = var.db_password
+  name         = "my-db-password"
+  value        = var.db_password
   key_vault_id = azurerm_key_vault.lab17.id
-  
+
   tags = local.common_tags
 }
 
 output "key_vault_uri" {
-  value = azurerm_key_vault.lab17.vault_uri
+  value       = azurerm_key_vault.lab17.vault_uri
   description = "key Vault ka adress"
 }
 
 output "secret_name" {
-  value = azurerm_key_vault_secret.lab18.name
+  value       = azurerm_key_vault_secret.lab18.name
   description = "Secret ka Naam"
 }
 
 module "vnet" {
-  source = "./modules/vnet"
-vnet_name = "vnet-qamar"
-address_space = ["10.0.0.0/16"]
+  source        = "./modules/vnet"
+  vnet_name     = "vnet-qamar"
+  address_space = ["10.0.0.0/16"]
 }
 
 moved {
-   from = azurerm_virtual_network.lab21
-   to = module.vnet.azurerm_virtual_network.lab21
+  from = azurerm_virtual_network.lab21
+  to   = module.vnet.azurerm_virtual_network.lab21
 }
 
 moved {
-   from = azurerm_subnet.lab21
-   to = module.vnet.azurerm_subnet.lab21
+  from = azurerm_subnet.lab21
+  to   = module.vnet.azurerm_subnet.lab21
 }
 
 moved {
-   from = azurerm_network_security_group.lab21
-   to = module.vnet.azurerm_network_security_group.lab21
+  from = azurerm_network_security_group.lab21
+  to   = module.vnet.azurerm_network_security_group.lab21
 }
 
 moved {
-   from = azurerm_subnet_network_security_group_association.lab21
-   to = module.vnet.azurerm_subnet_network_security_group_association.lab21
+  from = azurerm_subnet_network_security_group_association.lab21
+  to   = module.vnet.azurerm_subnet_network_security_group_association.lab21
 }
 
 resource "azurerm_private_endpoint" "lab22" {
@@ -215,10 +215,10 @@ resource "azurerm_private_endpoint" "lab22" {
     name                           = "psc-kv"
     private_connection_resource_id = azurerm_key_vault.lab17.id
     is_manual_connection           = false
-    subresource_names     = ["vault"]
+    subresource_names              = ["vault"]
   }
-   
-   tags = local.common_tags
+
+  tags = local.common_tags
 }
 
 resource "azurerm_role_assignment" "lab23" {
@@ -231,7 +231,7 @@ resource "azurerm_user_assigned_identity" "lab24" {
   location            = "Germany West Central"
   name                = "id-app-qamar"
   resource_group_name = "rg-import-qamar"
-  tags = local.common_tags
+  tags                = local.common_tags
 }
 
 resource "azurerm_role_assignment" "lab25" {
