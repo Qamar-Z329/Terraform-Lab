@@ -195,7 +195,7 @@ resource "azurerm_private_endpoint" "lab22" {
   name                = "pe-kv-qamar"
   location            = "Germany West Central"
   resource_group_name = "rg-import-qamar"
-  subnet_id           =  module.vnet_dev.subnet_id
+  subnet_id           = module.vnet_dev.subnet_id
 
   private_service_connection {
     name                           = "psc-kv"
