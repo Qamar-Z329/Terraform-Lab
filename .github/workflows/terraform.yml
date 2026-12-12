@@ -13,6 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
+      - run: |
+          echo "ID len: ${#ARM_CLIENT_ID}"
+          echo "TENANT len: ${#ARM_TENANT_ID}"
+          echo "SUB len: ${#ARM_SUBSCRIPTION_ID}"
+          echo "SECRET len: ${#ARM_CLIENT_SECRET}"
       - run: az login --service-principal -u "$ARM_CLIENT_ID" -p "$ARM_CLIENT_SECRET" --tenant "$ARM_TENANT_ID"
       - run: az account set --subscription "$ARM_SUBSCRIPTION_ID"
       - run: terraform init
