@@ -13,7 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - run: az login --service-principal --username "$ARM_CLIENT_ID" --client-secret "$ARM_CLIENT_SECRET" --tenant "$ARM_TENANT_ID"
+      - run: az login --service-principal -u "$ARM_CLIENT_ID" -p "$ARM_CLIENT_SECRET" --tenant "$ARM_TENANT_ID"
+      - run: az account set --subscription "$ARM_SUBSCRIPTION_ID"
       - run: terraform init
       - run: terraform validate
       - run: terraform fmt -check
