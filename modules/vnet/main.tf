@@ -15,14 +15,14 @@ resource "azurerm_virtual_network" "lab21" {
   tags                = local.common_tags
 }
 resource "azurerm_subnet" "lab21" {
-  name                 = "snet-qamar"
+  name                 = replace(var.vnet_name, "vnet-", "snet-")
   resource_group_name  = "rg-import-qamar"
   virtual_network_name = azurerm_virtual_network.lab21.name
-  address_prefixes     = ["10.0.1.0/24"]
+  address_prefixes     = [cidrsubnet(var.address_space[0], 8, 1)]
 }
 
 resource "azurerm_network_security_group" "lab21" {
-  name                = "nsg-qamar"
+  name                = replace(var.vnet_name, "vnet-", "nsg-")
   location            = "Germany West Central"
   resource_group_name = "rg-import-qamar"
 

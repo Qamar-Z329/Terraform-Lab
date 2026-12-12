@@ -179,37 +179,23 @@ output "secret_name" {
   description = "Secret ka Naam"
 }
 
-module "vnet" {
+module "vnet_dev" {
   source        = "./modules/vnet"
   vnet_name     = "vnet-qamar"
   address_space = ["10.0.0.0/16"]
 }
 
-moved {
-  from = azurerm_virtual_network.lab21
-  to   = module.vnet.azurerm_virtual_network.lab21
-}
-
-moved {
-  from = azurerm_subnet.lab21
-  to   = module.vnet.azurerm_subnet.lab21
-}
-
-moved {
-  from = azurerm_network_security_group.lab21
-  to   = module.vnet.azurerm_network_security_group.lab21
-}
-
-moved {
-  from = azurerm_subnet_network_security_group_association.lab21
-  to   = module.vnet.azurerm_subnet_network_security_group_association.lab21
+module "vnet_prod" {
+  source        = "./modules/vnet"
+  vnet_name     = "vnet-prod"
+  address_space = ["10.1.0.0/16"]
 }
 
 resource "azurerm_private_endpoint" "lab22" {
   name                = "pe-kv-qamar"
   location            = "Germany West Central"
   resource_group_name = "rg-import-qamar"
-  subnet_id           = module.vnet.subnet_id
+  subnet_id           =  module.vnet_dev.subnet_id
 
   private_service_connection {
     name                           = "psc-kv"
