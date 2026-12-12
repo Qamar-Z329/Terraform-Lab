@@ -1,8 +1,8 @@
 locals {
   common_tags = {
     Environment = "lab"
-     owner = "Qamar"
-     Project = "lab0"
+    owner       = "Qamar"
+    Project     = "lab0"
   }
 }
 
@@ -12,7 +12,7 @@ resource "azurerm_virtual_network" "lab21" {
   location            = "Germany West Central"
   resource_group_name = "rg-import-qamar"
   address_space       = var.address_space
-  tags = local.common_tags
+  tags                = local.common_tags
 }
 resource "azurerm_subnet" "lab21" {
   name                 = "snet-qamar"
@@ -37,7 +37,7 @@ resource "azurerm_network_security_group" "lab21" {
     source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
-tags = local.common_tags
+  tags = local.common_tags
 }
 
 resource "azurerm_subnet_network_security_group_association" "lab21" {

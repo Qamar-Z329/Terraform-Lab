@@ -1,6 +1,6 @@
 variable "vnet_name" {
-  type    = string
+  type = string
 }
 variable "address_space" {
-  type    = list(string)
+  type = list(string)
 }
